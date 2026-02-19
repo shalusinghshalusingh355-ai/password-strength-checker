@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cyber Security Password Strength Checker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(to right, #141e30, #243b55);
+            color: white;
+            padding: 40px;
+        }
+
+        .wrapper {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .checker {
+            backdrop-filter: blur(15px);
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            width: 400px;
+            margin: auto;
+            text-align: center;
+        }
+
+        input {
+            padding: 12px;
+            width: 100%;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 12px;
+            width: 100%;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(45deg, #00c6ff, #0072ff);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        .strength {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .weak { color: #ff4d4d; }
+        .medium { color: #ffd633; }
+        .strong { color: #00ff99; }
+
+        .celebrate {
+            animation: pop 0.6s ease-in-out infinite alternate;
+        }
+
+        @keyframes pop {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        .cyber-info {
+            margin-top: 60px;
+            background: rgba(255,255,255,0.08);
+            padding: 30px;
+            border-radius: 15px;
+            line-height: 1.7;
+        }
+
+        .cyber-info h2 {
+            margin-bottom: 15px;
+            color: #00c6ff;
+        }
+
+        .cyber-info h3 {
+            margin-top: 20px;
+            color: #00ffcc;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+
+    <div class="checker">
+        <h2>Password Strength Checker 🔐</h2>
+        <input type="password" id="password" placeholder="Enter your password">
+        <button onclick="checkStrength()">Check Strength</button>
+        <div class="strength" id="result"></div>
+    </div>
+    <div class="info">
+        <h3>Why You Should Use a Strong Password?</h3>
+        <ul>
+            <li>🔒 Protects your personal data from hackers</li>
+            <li>💳 Prevents bank and payment fraud</li>
+            <li>📱 Keeps your social media accounts safe</li>
+            <li>🛡 Reduces risk of identity theft</li>
+            <li>⚡ Weak passwords can be cracked in seconds</li>
+        </ul>
+
+        <h3 style="margin-top:15px;">Tips for Strong Password</h3>
+        <ul>
+            <li>✔ At least 8–12 characters long</li>
+            <li>✔ Include uppercase & lowercase letters</li>
+            <li>✔ Add numbers and special characters</li>
+            <li>✔ Avoid using your name or birthdate</li>
+        </ul>
+    </div>
+</div>
+
+    <div class="cyber-info">
+       
+        <h3>Why strong password ?</h3>
+            
+        <ul>
+            <li>Data can be stolen</li>
+            <li>Money can be hacked from bank accounts</li>
+            <li>Personal identity can be misused</li>
+            <li>Private information can be leaked</li>
+        </ul>
+        <p>
+            That is why using strong passwords with uppercase letters, lowercase letters,
+            numbers, and special characters is very important.
+        </p>
+    </div>
+
+</div>
+
+<script>
+
+function generateStrongPassword() {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$!";
+    let password = "";
+    for (let i = 0; i < 12; i++) {
+        password += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return password;
+}
+
+function checkStrength() {
+    let password = document.getElementById("password").value;
+    let result = document.getElementById("result");
+
+    let strongRegex = new RegExp("^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[@#$!]).{8,}$");
+    let mediumRegex = new RegExp("^(((?=.*[a-z])(?=.*[A-Z]))|((?=.*[a-z])(?=.*[0-9]))).{6,}$");
+
+    result.classList.remove("celebrate");
+
+    if (strongRegex.test(password)) {
+        result.innerHTML = "🎉 Strong Password!";
+        result.className = "strength strong celebrate";
+        alert("🔥 Excellent! This password follows cyber security best practices 😎");
+    } 
+    else if (mediumRegex.test(password)) {
+        result.innerHTML = "🙂 Medium Password";
+        result.className = "strength medium";
+        alert("Okay… but you can improve it for better security 🙂");
+    } 
+    else {
+        result.innerHTML = "❌ Weak Password";
+        result.className = "strength weak";
+        let suggestion = generateStrongPassword();
+        alert("You can't even make a strong password 😅\n\nTry this strong password:\n" + suggestion);
+    }
+}
+
+</script>
+
+</body>
+</html>
